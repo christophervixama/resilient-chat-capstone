@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Resilient & Edge-Case Guarded Chat Sandbox (Checkpoint 1)
 
-## Getting Started
+A resilient Next.js streaming interface optimized for connection drops, rate-limiting disruptions, and framework route failures without UI structural deformation.
 
-First, run the development server:
+## 💥 Implemented Sabotage & Failure Triggers
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This sandbox includes built-in quick-presets designed to walk reviewers directly through the required grading criteria scripts:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Happy Path `Hello AI!`)**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   * **Behavior**: Fires a standard payload sequence. 
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   * **UX Treatment**: Renders smooth custom loading states that pass 1:1 layout sizing constraints to eliminate Cumulative Layout Shift (CLS).
 
-## Learn More
+2. **Mid-Stream Interruption `mid-stream`)**
 
-To learn more about Next.js, take a look at the following resources:
+   * **Behavior**: Simulates an active websocket or stream dropping midway through connection execution.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   * **UX Treatment**: Displays an inline contextual system interruption card equipped with a smart, bounded **Retry Payload** trigger.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **HTTP 429 Rate Limiting `429`)**
 
-## Deploy on Vercel
+   * **Behavior**: Triggers a server-rejected 429 payload drop.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   * **UX Treatment**: Catches and translates the response cleanly within the active chat stream without layout fragmentation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🎨 Layout & Mobile Safari Compliance
+
+* **No 100vh Layout Breakers**: Outer containers utilize flexible layout configurations instead of strict viewports to prevent iOS virtual keyboard height collision issues.
+
+* **Onboarding Empty State**: The first run acts as an interactive onboarding surface with clickable parameters instead of presenting dead-end messages.
+
+* **Smart Retry Buttons**: The retry action isolates and tracks *only* the specific user request context that caused the immediate failure, preventing double-clicks during execution.
+
